@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClinAudit | Patient Portal</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- ==========================
+            SIDEBAR
+    =========================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-mark">
+
+                CA
+
+            </div>
+
+            <div>
+
+                <h1>ClinAudit</h1>
+
+                <p>Patient Portal</p>
+
+            </div>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a class="nav-link active" href="#">
+
+                <span class="nav-icon">D</span>
+
+                Dashboard
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">R</span>
+
+                My Reports
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">H</span>
+
+                Diagnosis History
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">B</span>
+
+                Blockchain Records
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">A</span>
+
+                Appointments
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">S</span>
+
+                Settings
+
+            </a>
+
+            <a class="nav-link" href="login.html">
+
+                <span class="nav-icon">L</span>
+
+                Logout
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <p>Verified Patient</p>
+
+            <span>Blockchain Identity Active</span>
+
+        </div>
+
+    </aside>
+
+    <!-- ==========================
+            MAIN CONTENT
+    =========================== -->
+
+    <main class="main-content">
+
+        <!-- ==========================
+                TOPBAR
+        =========================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+                <div>
+
+                    <span class="page-kicker">
+
+                        PATIENT PORTAL
+
+                    </span>
+
+                    <h2>
+
+                        Welcome Back
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="wallet-status">
+
+                    <div class="status-dot"></div>
+
+                    <div>
+
+                        <span class="label">
+
+                            Wallet
+
+                        </span>
+
+                        <strong>
+
+                            Connected
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="date-box">
+
+                    <div>
+
+                        <span class="label">
+
+                            Today
+
+                        </span>
+
+                        <strong id="currentDate">
+
+                            06 Jul 2026
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="doctor-profile">
+
+                    <div class="avatar">
+
+                        RP
+
+                    </div>
+
+                    <div>
+
+                        <span class="label">
+
+                            Logged in as
+
+                        </span>
+
+                        <strong>
+
+                            Rahul Patel
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ==========================
+                DASHBOARD STATS
+        =========================== -->
+
+        <section class="dashboard-section">
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <span>Total Reports</span>
+
+                        <strong>18</strong>
+
+                    </div>
+
+                    <p>
+
+                        AI generated medical reports available.
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <span>Latest Diagnosis</span>
+
+                        <strong>Normal</strong>
+
+                    </div>
+
+                    <p>
+
+                        Latest verified prediction from doctor.
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <span>Blockchain Logs</span>
+
+                        <strong>18</strong>
+
+                    </div>
+
+                    <p>
+
+                        Securely stored on blockchain.
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <span>Appointments</span>
+
+                        <strong>02</strong>
+
+                    </div>
+
+                    <p>
+
+                        Upcoming consultations scheduled.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Workspace starts in Part 2 -->
+
+        <section class="workspace-grid">
+
+            <div class="left-column">                <!-- ==========================
+                        AI DIAGNOSIS
+                =========================== -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                LATEST REPORT
+
+                            </span>
+
+                            <h3>
+
+                                AI Diagnosis Summary
+
+                            </h3>
+
+                        </div>
+
+                        <span class="panel-badge">
+
+                            Verified
+
+                        </span>
+
+                    </div>
+
+                    <div class="result-header">
+
+                        <div>
+
+                            <h3>
+
+                                Pneumonia Suspected
+
+                            </h3>
+
+                            <p>
+
+                                AI-assisted diagnosis generated from uploaded Chest X-Ray.
+
+                            </p>
+
+                        </div>
+
+                        <div class="confidence-pill">
+
+                            91.4%
+
+                        </div>
+
+                    </div>
+
+                    <div class="confidence-meter">
+
+                        <div class="confidence-fill" style="width:91.4%;"></div>
+
+                    </div>
+
+                    <div class="result-details">
+
+                        <div>
+
+                            <span>
+
+                                Patient ID
+
+                            </span>
+
+                            <strong>
+
+                                CLN-20481
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Prediction
+
+                            </span>
+
+                            <strong>
+
+                                Pneumonia
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Confidence
+
+                            </span>
+
+                            <strong>
+
+                                91.4%
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Reviewing Doctor
+
+                            </span>
+
+                            <strong>
+
+                                Dr. Aisha Mehta
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="heatmap-placeholder">
+
+                        AI Heatmap Preview
+
+                    </div>
+
+                </section>
+
+                <!-- ==========================
+                        DOCTOR NOTES
+                =========================== -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                CLINICAL NOTES
+
+                            </span>
+
+                            <h3>
+
+                                Doctor Recommendation
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-field full-width">
+
+                        <textarea readonly>
+
+Patient exhibits opacity in the lower left lung region.
+
+Clinical correlation recommended.
+
+Antibiotic treatment advised.
+
+Follow-up Chest X-Ray after 7 days.
+
+Maintain hydration and prescribed medication.
+
+                        </textarea>
+
+                    </div>
+
+                </section>
+
+                <!-- ==========================
+                        BLOCKCHAIN RECORD
+                =========================== -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                BLOCKCHAIN
+
+                            </span>
+
+                            <h3>
+
+                                Verification Details
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="audit-summary">
+
+                        <div>
+
+                            <span>
+
+                                Transaction Hash
+
+                            </span>
+
+                            <strong>
+
+                                0xA72E91C3B4FD87AE12B8...
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Wallet Address
+
+                            </span>
+
+                            <strong>
+
+                                0x84FB98...A51C
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Timestamp
+
+                            </span>
+
+                            <strong>
+
+                                06 Jul 2026 • 10:42 AM
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Blockchain Status
+
+                            </span>
+
+                            <strong>
+
+                                Verified ✓
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="action-row">
+
+                        <button class="primary-button">
+
+                            Download Report
+
+                        </button>
+
+                        <button class="secondary-button">
+
+                            Verify Blockchain
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- ==========================
+                    RIGHT COLUMN
+            =========================== -->
+
+            <div class="right-column"><!-- ==========================
+        PATIENT PROFILE
+========================== -->
+
+<section class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <span class="section-kicker">
+
+                PATIENT PROFILE
+
+            </span>
+
+            <h3>
+
+                Personal Information
+
+            </h3>
+
+        </div>
+
+        <span class="panel-badge neutral">
+
+            Active
+
+        </span>
+
+    </div>
+
+    <div class="result-details">
+
+        <div>
+
+            <span>
+
+                Full Name
+
+            </span>
+
+            <strong>
+
+                Rahul Patel
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Patient ID
+
+            </span>
+
+            <strong>
+
+                CLN-20481
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Age
+
+            </span>
+
+            <strong>
+
+                32 Years
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Gender
+
+            </span>
+
+            <strong>
+
+                Male
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Blood Group
+
+            </span>
+
+            <strong>
+
+                B+
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Contact
+
+            </span>
+
+            <strong>
+
+                +91 9876543210
+
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+        UPCOMING APPOINTMENT
+========================== -->
+
+<section class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <span class="section-kicker">
+
+                NEXT VISIT
+
+            </span>
+
+            <h3>
+
+                Appointment Details
+
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div class="result-details">
+
+        <div>
+
+            <span>
+
+                Doctor
+
+            </span>
+
+            <strong>
+
+                Dr. Aisha Mehta
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Department
+
+            </span>
+
+            <strong>
+
+                Pulmonology
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Date
+
+            </span>
+
+            <strong>
+
+                08 July 2026
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Time
+
+            </span>
+
+            <strong>
+
+                10:30 AM
+
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="action-row">
+
+        <button class="primary-button">
+
+            View Details
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+        HEALTH SUMMARY
+========================== -->
+
+<section class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <span class="section-kicker">
+
+                HEALTH STATUS
+
+            </span>
+
+            <h3>
+
+                Medical Summary
+
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div class="result-details">
+
+        <div>
+
+            <span>
+
+                Previous Reports
+
+            </span>
+
+            <strong>
+
+                18
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Verified Records
+
+            </span>
+
+            <strong>
+
+                18
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                AI Accuracy
+
+            </span>
+
+            <strong>
+
+                94.82%
+
+            </strong>
+
+        </div>
+
+        <div>
+
+            <span>
+
+                Last Updated
+
+            </span>
+
+            <strong>
+
+                Today
+
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+</section><!-- ==========================
+        DIAGNOSIS HISTORY
+========================== -->
+
+<section class="panel records-panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <span class="section-kicker">
+
+                MEDICAL HISTORY
+
+            </span>
+
+            <h3>
+
+                Previous Diagnosis Reports
+
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table class="records-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Report ID</th>
+
+                    <th>Date</th>
+
+                    <th>Prediction</th>
+
+                    <th>Confidence</th>
+
+                    <th>Doctor</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>REP-20481</td>
+
+                    <td>06 Jul 2026</td>
+
+                    <td>Pneumonia</td>
+
+                    <td>91.4%</td>
+
+                    <td>Dr. Aisha Mehta</td>
+
+                    <td>
+
+                        <span class="table-status verified">
+
+                            Verified
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>REP-20462</td>
+
+                    <td>21 Jun 2026</td>
+
+                    <td>Normal</td>
+
+                    <td>98.7%</td>
+
+                    <td>Dr. Aisha Mehta</td>
+
+                    <td>
+
+                        <span class="table-status verified">
+
+                            Verified
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>REP-20437</td>
+
+                    <td>14 Jun 2026</td>
+
+                    <td>Tuberculosis</td>
+
+                    <td>88.1%</td>
+
+                    <td>Dr. Banerjee</td>
+
+                    <td>
+
+                        <span class="table-status pending">
+
+                            Pending
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+        QUICK ACTIONS
+========================== -->
+
+<section class="workspace-grid">
+
+    <div class="left-column">
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="section-kicker">
+
+                        REPORTS
+
+                    </span>
+
+                    <h3>
+
+                        Download Medical Report
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Download your latest AI diagnosis report in PDF format.
+
+            </p>
+
+            <div class="action-row">
+
+                <button class="primary-button">
+
+                    Download PDF
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="right-column">
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="section-kicker">
+
+                        BLOCKCHAIN
+
+                    </span>
+
+                    <h3>
+
+                        Record Verification
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Verify the authenticity of your diagnosis using the blockchain ledger.
+
+            </p>
+
+            <div class="action-row">
+
+                <button class="secondary-button">
+
+                    Verify Record
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="section-kicker">
+
+                        RADIOLOGY
+
+                    </span>
+
+                    <h3>
+
+                        Previous X-Ray Images
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="heatmap-placeholder">
+
+                Previous X-Ray Images
+
+            </div>
+
+            <div class="action-row">
+
+                <button class="primary-button">
+
+                    View Images
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+<script src="assets/js/patient.js"></script>
+
+</body>
+
+</html>

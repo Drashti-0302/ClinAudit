@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ClinAudit | Secure Login</title>
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-overlay">
+
+<div class="login-card">
+
+<!-- LEFT -->
+
+<div class="login-left">
+
+<img src="assets/images/logo.png" class="login-logo">
+
+<h1>ClinAudit</h1>
+
+<h3>Blockchain Enabled Medical Diagnosis Platform</h3>
+
+<p>
+
+Secure AI-powered diagnosis management with blockchain audit logging.
+
+Doctors, Patients and Administrators can securely access their portal using MetaMask authentication.
+
+</p>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="login-right">
+
+<div class="login-box">
+
+<h2>Secure Login</h2>
+
+<p>
+
+Connect your Ethereum wallet to continue.
+
+</p>
+
+<label>Select Portal</label>
+
+<select id="portal">
+
+<option value="">Choose Portal</option>
+
+<option value="doctor">Doctor</option>
+
+<option value="patient">Patient</option>
+
+<option value="admin">Administrator</option>
+
+</select>
+
+<button id="walletBtn">
+
+🦊 Connect MetaMask
+
+</button>
+
+<div class="wallet-status" id="walletAddress">
+
+Wallet not connected
+
+</div>
+
+<button id="continueBtn">
+
+Continue
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="assets/js/login.js"></script>
+
+</body>
+
+</html>

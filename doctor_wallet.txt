@@ -1,0 +1,8 @@
+DOCTOR WALLET
+
+Wallet Address
+Doctor ID
+Doctor Name
+Hospital Name
+Access Permission
+Timestamp

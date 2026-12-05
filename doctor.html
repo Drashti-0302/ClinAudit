@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinAudit | Doctor Portal</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+
+
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-mark">CA</div>
+
+                <div>
+                    <h1>ClinAudit</h1>
+                    <p>Doctor Portal</p>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="nav-link active">
+                    <span class="nav-icon">D</span>
+                    Dashboard
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">P</span>
+                    Patient
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">AI</span>
+                    Prediction
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">BC</span>
+                    Blockchain
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">H</span>
+                    History
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <p>ClinAudit</p>
+
+                <span>AI Medical Audit System</span>
+
+            </div>
+
+        </aside>
+
+        <!-- Main -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <div>
+
+                        <span class="page-kicker">
+                            Clinical Diagnosis Dashboard
+                        </span>
+
+                        <h2>
+                            AI Chest X-Ray Prediction
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="date-box">
+
+                        <div>
+
+                            <span class="label">Date</span>
+
+                            <strong id="currentDate"></strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="wallet-status">
+
+                        <span class="status-dot"></span>
+
+                        <div>
+
+                            <span class="label">Blockchain</span>
+
+                            <strong id="blockchainStatus">
+
+                                Connected
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="doctor-profile">
+
+                        <div class="avatar">
+
+                            DR
+
+                        </div>
+
+                        <div>
+
+                            <span class="label">
+
+                                Wallet
+
+                            </span>
+
+                            <strong id="walletAddress">
+
+                                Not Connected
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="dashboard-section">
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <span>Total Cases</span>
+
+                        <strong id="totalCases">0</strong>
+
+                        <p>Processed Cases</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Accuracy</span>
+
+                        <strong>94.8%</strong>
+
+                        <p>ResNet50</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Blockchain</span>
+
+                        <strong>Active</strong>
+
+                        <p>Ganache</p>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Status</span>
+
+                        <strong>Ready</strong>
+
+                        <p>Prediction Service</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="workspace-grid">
+
+                <div class="left-column"><!-- Patient Information -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="section-kicker">Patient</span>
+
+                                <h3>Patient Information</h3>
+
+                            </div>
+
+                            <span class="panel-badge">Required</span>
+
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-field">
+                                <label>Patient ID</label>
+                                <input type="text" id="patientId">
+                            </div>
+
+                            <div class="form-field">
+                                <label>Doctor ID</label>
+                                <input type="text" id="doctorId" value="DOC001">
+                            </div>
+
+                            <div class="form-field">
+                                <label>Patient Name</label>
+                                <input type="text" id="patientName">
+                            </div>
+
+                            <div class="form-field">
+                                <label>Age</label>
+                                <input type="number" id="patientAge">
+                            </div>
+
+                            <div class="form-field">
+                                <label>Gender</label>
+
+                                <select id="patientGender">
+
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-field">
+
+                                <label>Model Version</label>
+
+                                <input type="text" id="modelVersion" value="ResNet50-v1">
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Upload -->
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="section-kicker">
+                                    AI Prediction
+                                </span>
+
+                                <h3>
+                                    Upload Chest X-Ray
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                        <div class="upload-layout">
+
+                            <div class="upload-box">
+
+                                <button class="upload-action" id="uploadBtn">
+
+                                    Select X-Ray
+
+                                </button>
+
+                                <input type="file" id="fileInput" hidden accept=".jpg,.jpeg,.png">
+
+                                <p id="fileName">
+
+                                    No file selected
+
+                                </p>
+
+                            </div>
+
+                            <div class="image-preview-card">
+
+                                <div class="image-preview">
+
+                                    <img id="previewImage" style="display:none;">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="action-row">
+
+                            <button id="predictBtn" class="primary-button">
+
+                                Predict
+
+                            </button>
+
+                            <button id="clearBtn" class="secondary-button">
+
+                                Clear
+
+                            </button>
+
+                        </div>
+
+                    </section><!-- Prediction Result -->
+
+                </div>
+
+                <div class="right-column">
+
+                    <section class="panel compact-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="section-kicker">
+                                    AI Output
+                                </span>
+
+                                <h3>
+                                    Prediction Result
+                                </h3>
+
+                            </div>
+
+                            <span class="panel-badge neutral" id="confidenceResult">
+
+                                0%
+
+                            </span>
+
+                        </div>
+
+                        <div class="result-card">
+
+                            <div class="result-header">
+
+                                <div>
+
+                                    <span>Diagnosis</span>
+
+                                    <h3 id="predictionResult">
+
+                                        Awaiting Prediction
+
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                            <div class="confidence-meter">
+
+                                <div id="confidenceBar" class="confidence-fill">
+
+                                </div>
+
+                            </div>
+
+                            <div class="audit-summary">
+
+                                <div>
+
+                                    <span>Doctor Review</span>
+
+                                    <strong>
+
+                                        AI Assisted Diagnosis
+
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <textarea id="doctorDiagnosis" rows="4" placeholder="Enter final diagnosis..."></textarea>
+
+                            <button id="blockchainBtn" class="primary-button full-button">
+
+                                Log to Blockchain
+
+                            </button>
+
+                            <div class="transaction-status" id="transactionHash">
+
+                                Transaction Not Available
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <section class="panel compact-panel records-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="section-kicker">
+
+                                    Recent Records
+
+                                </span>
+
+                                <h3>
+
+                                    Patient History
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                        <div class="table-wrap">
+
+                            <table class="records-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Patient ID</th>
+
+                                        <th>Prediction</th>
+
+                                        <th>Confidence</th>
+
+                                        <th>Doctor</th>
+
+                                        <th>Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="historyBody">
+
+                                    <tr>
+
+                                        <td colspan="5">
+
+                                            No Records Found
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="loadingOverlay" style="display:none;"></div>
+
+    <div id="toast" class="toast">
+
+        <span id="toastMessage"></span>
+
+    </div>
+
+    <script src="assets/js/doctor.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ClinAudit | Admin Portal</title>
+
+    <link rel="stylesheet"
+          href="assets/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- ===========================
+            SIDEBAR
+    ============================ -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-mark">
+
+                CA
+
+            </div>
+
+            <div>
+
+                <h1>ClinAudit</h1>
+
+                <p>Administrator Portal</p>
+
+            </div>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a class="nav-link active" href="#">
+
+                <span class="nav-icon">D</span>
+
+                Dashboard
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">P</span>
+
+                Patients
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">DR</span>
+
+                Doctors
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">AI</span>
+
+                AI Predictions
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">BC</span>
+
+                Blockchain Logs
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">AN</span>
+
+                Analytics
+
+            </a>
+
+            <a class="nav-link" href="#">
+
+                <span class="nav-icon">ST</span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <p>
+
+                System Administrator
+
+            </p>
+
+            <span>
+
+                ClinAudit v1.0
+
+            </span>
+
+        </div>
+
+    </aside>
+
+    <!-- ===========================
+            MAIN CONTENT
+    ============================ -->
+
+    <main class="main-content">
+
+        <!-- ===========================
+                TOPBAR
+        ============================ -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <div>
+
+                    <span class="page-kicker">
+
+                        Administration
+
+                    </span>
+
+                    <h2>
+
+                        Admin Dashboard
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="wallet-status">
+
+                    <span class="status-dot"></span>
+
+                    <div>
+
+                        <span class="label">
+
+                            Blockchain
+
+                        </span>
+
+                        <strong>
+
+                            Connected
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="date-box">
+
+                    <div>
+
+                        <span class="label">
+
+                            Today
+
+                        </span>
+
+                        <strong id="currentDate">
+
+                            --
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="doctor-profile">
+
+                    <div class="avatar">
+
+                        AD
+
+                    </div>
+
+                    <div>
+
+                        <span class="label">
+
+                            Logged In
+
+                        </span>
+
+                        <strong>
+
+                            System Admin
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ===========================
+                DASHBOARD CARDS
+        ============================ -->
+
+        <section class="dashboard-section">
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <span>
+
+                            Total Patients
+
+                        </span>
+
+                        <strong>
+
+                            1,248
+
+                        </strong>
+
+                    </div>
+
+                    <p>
+
+                        Registered patient records
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <span>
+
+                            Doctors
+
+                        </span>
+
+                        <strong>
+
+                            84
+
+                        </strong>
+
+                    </div>
+
+                    <p>
+
+                        Active medical professionals
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <span>
+
+                            Predictions
+
+                        </span>
+
+                        <strong>
+
+                            5,892
+
+                        </strong>
+
+                    </div>
+
+                    <p>
+
+                        AI predictions completed
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+
+                        <span>
+
+                            Blockchain Logs
+
+                        </span>
+
+                        <strong>
+
+                            5,615
+
+                        </strong>
+
+                    </div>
+
+                    <p>
+
+                        Successfully verified
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+                WORKSPACE START
+        ============================ -->
+
+        <section class="workspace-grid">
+
+            <div class="left-column">
+                                <!-- ===========================
+                        AI MODEL STATUS
+                ============================ -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                AI MONITORING
+
+                            </span>
+
+                            <h3>
+
+                                AI Model Status
+
+                            </h3>
+
+                        </div>
+
+                        <span class="panel-badge">
+
+                            Online
+
+                        </span>
+
+                    </div>
+
+                    <div class="result-details">
+
+                        <div>
+
+                            <span>
+
+                                Model Version
+
+                            </span>
+
+                            <strong>
+
+                                EfficientNet-B0 v2.1
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Accuracy
+
+                            </span>
+
+                            <strong>
+
+                                94.82%
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Precision
+
+                            </span>
+
+                            <strong>
+
+                                93.74%
+
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+
+                                Recall
+
+                            </span>
+
+                            <strong>
+
+                                95.61%
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="heatmap-placeholder">
+
+                        Prediction Analytics Chart
+
+                        <br>
+
+                        (Chart.js Integration - Week 6)
+
+                    </div>
+
+                </section>
+
+                <!-- ===========================
+                        RECENT PATIENTS
+                ============================ -->
+
+                <section class="panel records-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                HOSPITAL RECORDS
+
+                            </span>
+
+                            <h3>
+
+                                Recent Patient Activity
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table class="records-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+
+                                    <th>Patient</th>
+
+                                    <th>Prediction</th>
+
+                                    <th>Doctor</th>
+
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>CLN-20481</td>
+
+                                    <td>Rahul Patel</td>
+
+                                    <td>Pneumonia</td>
+
+                                    <td>Dr. Aisha Mehta</td>
+
+                                    <td>
+
+                                        <span class="table-status verified">
+
+                                            Verified
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>CLN-20462</td>
+
+                                    <td>Nisha Rao</td>
+
+                                    <td>Normal</td>
+
+                                    <td>Dr. Aisha Mehta</td>
+
+                                    <td>
+
+                                        <span class="table-status verified">
+
+                                            Verified
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>CLN-20437</td>
+
+                                    <td>Arjun Shah</td>
+
+                                    <td>Tuberculosis</td>
+
+                                    <td>Dr. Banerjee</td>
+
+                                    <td>
+
+                                        <span class="table-status pending">
+
+                                            Pending
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- ===========================
+                    RIGHT COLUMN
+            ============================ -->
+
+            <div class="right-column">
+
+                <section class="panel compact-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                SYSTEM HEALTH
+
+                            </span>
+
+                            <h3>
+
+                                Services
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <ul class="checklist">
+
+                        <li>
+
+                            <input checked type="checkbox">
+
+                            <label>
+
+                                Flask Backend Running
+
+                            </label>
+
+                        </li>
+
+                        <li>
+
+                            <input checked type="checkbox">
+
+                            <label>
+
+                                AI Model Loaded
+
+                            </label>
+
+                        </li>
+
+                        <li>
+
+                            <input checked type="checkbox">
+
+                            <label>
+
+                                Blockchain Connected
+
+                            </label>
+
+                        </li>
+
+                        <li>
+
+                            <input checked type="checkbox">
+
+                            <label>
+
+                                Database Connected
+
+                            </label>
+
+                        </li>
+
+                    </ul>
+
+                </section>
+                                <!-- ===========================
+                        QUICK ACTIONS
+                ============================ -->
+
+                <section class="panel compact-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                ADMIN TOOLS
+
+                            </span>
+
+                            <h3>
+
+                                Quick Actions
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="action-grid">
+
+                        <button class="primary-btn">
+
+                            Export Audit Report
+
+                        </button>
+
+                        <button class="secondary-btn">
+
+                            Sync Blockchain
+
+                        </button>
+
+                        <button class="secondary-btn">
+
+                            Retrain AI Model
+
+                        </button>
+
+                        <button class="secondary-btn">
+
+                            Backup Database
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- ===========================
+                        MODEL INFORMATION
+                ============================ -->
+
+                <section class="panel compact-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                MODEL DETAILS
+
+                            </span>
+
+                            <h3>
+
+                                AI Configuration
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="result-details">
+
+                        <div>
+
+                            <span>Framework</span>
+
+                            <strong>TensorFlow 2.18</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Architecture</span>
+
+                            <strong>EfficientNet-B0</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Dataset</span>
+
+                            <strong>RSNA Pneumonia</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Training Images</span>
+
+                            <strong>26,684</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Validation Accuracy</span>
+
+                            <strong>94.82%</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Blockchain</span>
+
+                            <strong>Ganache Local</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ===========================
+                        BLOCKCHAIN LOGS
+                ============================ -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="section-kicker">
+
+                                BLOCKCHAIN
+
+                            </span>
+
+                            <h3>
+
+                                Recent Transactions
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table class="records-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Hash</th>
+
+                                    <th>Patient</th>
+
+                                    <th>Doctor</th>
+
+                                    <th>Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>0x4a8b...c921</td>
+
+                                    <td>Rahul Patel</td>
+
+                                    <td>Dr. Aisha</td>
+
+                                    <td>
+
+                                        <span class="table-status verified">
+
+                                            Confirmed
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>0xa93d...bd22</td>
+
+                                    <td>Nisha Rao</td>
+
+                                    <td>Dr. Aisha</td>
+
+                                    <td>
+
+                                        <span class="table-status verified">
+
+                                            Confirmed
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>0xf731...19ba</td>
+
+                                    <td>Arjun Shah</td>
+
+                                    <td>Dr. Banerjee</td>
+
+                                    <td>
+
+                                        <span class="table-status pending">
+
+                                            Pending
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="assets/js/admin.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+venv/
+dataset/
+rsna-pneumonia-detection-challenge/
+*.keras
+*.h5
+__pycache__/

@@ -1,0 +1,8 @@
+PATIENT WALLET
+
+Wallet Address
+Patient ID
+Patient Name
+Medical Record Hash
+Permission Status
+Timestamp
