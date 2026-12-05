@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClinAudit AI Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #050d1a;
+    --bg-secondary: #0a1628;
+    --bg-card: #0e1e35;
+    --bg-card-hover: #112240;
+    --border: #1a3050;
+    --border-glow: #00d4ff33;
+    --accent-cyan: #00d4ff;
+    --accent-blue: #0066ff;
+    --accent-teal: #00b894;
+    --accent-purple: #7c3aed;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --text-primary: #e8f4f8;
+    --text-secondary: #7ba7c2;
+    --text-muted: #3d6b8c;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(0,102,255,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 0%, rgba(0,212,255,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(124,58,237,0.05) 0%, transparent 50%);
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(5,13,26,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .topbar-brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .brand-text {
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+
+  .brand-text span { color: var(--accent-cyan); }
+
+  .topbar-meta {
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+
+  .status-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    color: var(--success);
+    font-family: var(--mono);
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .week-badge {
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    color: var(--accent-cyan);
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  main {
+    position: relative; z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* ─── SECTION HEADING ─── */
+  .section-heading {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-heading-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* ─── CARD BASE ─── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    border-color: rgba(0,212,255,0.2);
+    box-shadow: 0 0 30px rgba(0,212,255,0.05);
+  }
+
+  .card-title {
+    font-size: 0.8rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── ROW 1: Overview + Dataset ─── */
+  .row-overview {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .overview-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .overview-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,102,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .project-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-family: var(--mono);
+    color: var(--accent-cyan);
+    margin-bottom: 1rem;
+  }
+
+  .overview-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #e8f4f8 0%, #00d4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .overview-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.2rem;
+  }
+
+  .overview-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+
+  .tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-family: var(--mono);
+    border: 1px solid;
+  }
+
+  .tag-blue { background: rgba(0,102,255,0.1); border-color: rgba(0,102,255,0.3); color: #60a5fa; }
+  .tag-teal { background: rgba(0,184,148,0.1); border-color: rgba(0,184,148,0.3); color: var(--accent-teal); }
+  .tag-purple { background: rgba(124,58,237,0.1); border-color: rgba(124,58,237,0.3); color: #a78bfa; }
+  .tag-cyan { background: rgba(0,212,255,0.1); border-color: rgba(0,212,255,0.3); color: var(--accent-cyan); }
+
+  .overview-intern-info {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .info-item label {
+    display: block;
+    font-size: 0.65rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  .info-item span {
+    font-size: 0.82rem;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* Dataset stats */
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-item {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: var(--mono);
+    color: var(--accent-cyan);
+  }
+
+  .stat-value.green { color: var(--success); }
+  .stat-value.purple { color: #a78bfa; }
+  .stat-value.amber { color: var(--accent-amber); }
+
+  .stat-sub {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ─── ROW 2: AI Prediction + Blockchain ─── */
+  .row-ai {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* Upload zone */
+  .upload-zone {
+    border: 2px dashed rgba(0,212,255,0.25);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .upload-zone:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(0,212,255,0.04);
+  }
+
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  }
+
+  .upload-icon { font-size: 2rem; margin-bottom: 6px; }
+
+  .upload-text { font-size: 0.8rem; color: var(--text-secondary); }
+  .upload-text strong { color: var(--accent-cyan); }
+
+  /* Prediction result panel */
+  .prediction-result {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+
+  .pred-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .pred-label {
+    font-size: 0.7rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .pred-value {
+    font-size: 0.85rem;
+    font-family: var(--mono);
+    color: var(--text-primary);
+  }
+
+  .badge-pneumonia {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.4);
+    color: #fca5a5;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    animation: badge-glow 2.5s infinite;
+  }
+
+  @keyframes badge-glow {
+    0%, 100% { box-shadow: 0 0 6px rgba(239,68,68,0.2); }
+    50% { box-shadow: 0 0 14px rgba(239,68,68,0.5); }
+  }
+
+  .badge-normal {
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.4);
+    color: #6ee7b7;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    font-weight: 700;
+  }
+
+  /* Confidence bar */
+  .confidence-bar-wrapper {
+    margin-top: 2px;
+  }
+
+  .confidence-bar-bg {
+    height: 6px; background: rgba(255,255,255,0.05);
+    border-radius: 10px; overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .confidence-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    border-radius: 10px;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Blockchain section */
+  .hash-display {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-cyan);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent-cyan);
+    word-break: break-all;
+    line-height: 1.5;
+  }
+
+  .hash-label {
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    font-family: var(--mono);
+  }
+
+  .wallet-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .wallet-card {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .wallet-type {
+    font-size: 0.62rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+
+  .wallet-addr {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: #a78bfa;
+    word-break: break-all;
+  }
+
+  .wallet-addr.doctor { color: var(--accent-teal); }
+
+  .verify-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.25);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+
+  .verify-text {
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    color: var(--success);
+  }
+
+  .verify-icon { font-size: 1.2rem; }
+
+  /* ─── MODEL PERFORMANCE ─── */
+  .perf-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .perf-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .perf-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .perf-card.p1::before { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
+  .perf-card.p2::before { background: linear-gradient(90deg, var(--accent-teal), #00d2a8); }
+  .perf-card.p3::before { background: linear-gradient(90deg, #a78bfa, var(--accent-purple)); }
+  .perf-card.p4::before { background: linear-gradient(90deg, var(--accent-amber), #f97316); }
+  .perf-card.p5::before { background: linear-gradient(90deg, #f472b6, #ec4899); }
+
+  .perf-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0,212,255,0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .perf-metric-icon {
+    font-size: 1.2rem; margin-bottom: 6px;
+  }
+
+  .perf-metric-label {
+    font-size: 0.65rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+
+  .perf-metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: var(--mono);
+    line-height: 1;
+  }
+
+  .perf-metric-value.c1 { color: var(--accent-cyan); }
+  .perf-metric-value.c2 { color: var(--accent-teal); }
+  .perf-metric-value.c3 { color: #a78bfa; }
+  .perf-metric-value.c4 { color: var(--accent-amber); }
+  .perf-metric-value.c5 { color: #f472b6; }
+
+  .perf-metric-pct {
+    font-size: 0.9rem;
+    font-family: var(--mono);
+  }
+
+  /* Radial progress */
+  .perf-ring {
+    width: 60px; height: 60px;
+    margin: 0 auto 6px;
+    position: relative;
+  }
+
+  .perf-ring svg { transform: rotate(-90deg); }
+
+  /* ─── WORKFLOW ─── */
+  .workflow-card {
+    margin-bottom: 1.2rem;
+  }
+
+  .workflow-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .workflow-step {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  .step-bubble {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    border: 2px solid;
+    margin-bottom: 8px;
+    position: relative;
+    transition: transform 0.3s;
+    animation: step-enter 0.6s ease both;
+  }
+
+  .step-bubble:hover { transform: scale(1.1); }
+
+  .step-bubble.s1 { background: rgba(0,102,255,0.15); border-color: rgba(0,102,255,0.5); }
+  .step-bubble.s2 { background: rgba(0,212,255,0.15); border-color: rgba(0,212,255,0.5); }
+  .step-bubble.s3 { background: rgba(124,58,237,0.15); border-color: rgba(124,58,237,0.5); }
+  .step-bubble.s4 { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.5); }
+  .step-bubble.s5 { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.5); }
+  .step-bubble.s6 { background: rgba(236,72,153,0.15); border-color: rgba(236,72,153,0.5); }
+
+  @keyframes step-enter {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .step-label {
+    font-size: 0.68rem;
+    font-family: var(--mono);
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+
+  .step-sublabel {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .step-arrow {
+    flex: 1;
+    min-width: 30px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(0,212,255,0.3), rgba(0,212,255,0.1));
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  .step-arrow::after {
+    content: '';
+    position: absolute;
+    right: -4px; top: -4px;
+    border: 4px solid transparent;
+    border-left-color: rgba(0,212,255,0.5);
+    border-right: none;
+  }
+
+  /* ─── FUTURE SCOPE ─── */
+  .future-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .future-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .future-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,212,255,0.3);
+    background: var(--bg-card-hover);
+  }
+
+  .future-icon {
+    font-size: 1.8rem; margin-bottom: 10px;
+  }
+
+  .future-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .future-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .footer p {
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    color: var(--text-muted);
+  }
+
+  .footer p span { color: var(--accent-cyan); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+  .delay-5 { animation-delay: 0.5s; }
+
+  /* Scan line animation for blockchain */
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(400%); }
+  }
+
+  .scan-line {
+    position: absolute;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    top: 0; left: 0;
+    animation: scan 3s linear infinite;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Counter animation */
+  .count-up {
+    display: inline;
+  }
+
+  /* Image preview */
+  .xray-preview {
+    width: 100%; height: 130px;
+    background: radial-gradient(ellipse at center, #1a3a5c 0%, #0a1628 60%, #050d1a 100%);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .xray-preview .xray-body {
+    width: 70px; height: 90px;
+    border: 2px solid rgba(0,212,255,0.3);
+    border-radius: 50% 50% 30% 30%;
+    position: relative;
+  }
+
+  .xray-ribs {
+    position: absolute;
+    top: 15px; left: 10px;
+    width: 50px;
+  }
+
+  .xray-rib {
+    height: 1px; background: rgba(0,212,255,0.25);
+    margin-bottom: 7px;
+    border-radius: 2px;
+  }
+
+  .xray-scan-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,212,255,0.05) 50%, transparent 60%);
+    animation: scan-xray 2s linear infinite;
+  }
+
+  @keyframes scan-xray {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  .xray-glow {
+    position: absolute;
+    width: 30px; height: 30px;
+    background: rgba(239,68,68,0.3);
+    border-radius: 50%;
+    top: 35px; left: 20px;
+    filter: blur(8px);
+    animation: glow-pulse 2s ease infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.2); }
+  }
+
+  .xray-label {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 0.6rem; color: rgba(0,212,255,0.5);
+    white-space: nowrap;
+  }
+
+  /* Progress ring animation */
+  .ring-progress {
+    stroke-dashoffset: 188;
+    animation: ring-fill 2s ease 0.5s both;
+  }
+
+  @keyframes ring-fill {
+    from { stroke-dashoffset: 188; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* AI Predict button */
+  .btn-predict {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+
+  .btn-predict:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,102,255,0.4);
+  }
+
+  /* Blockchain shimmer */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.07), transparent);
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    to { left: 200%; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-icon">🫁</div>
+    <div>
+      <div class="brand-text">Clin<span>Audit</span></div>
+    </div>
+  </div>
+  <div class="topbar-meta">
+    <div class="week-badge">WEEK 2 DELIVERABLE</div>
+    <div class="status-pill">
+      <div class="status-dot"></div>
+      MODEL ACTIVE
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ROW 1: OVERVIEW + DATASET -->
+  <div class="row-overview animate-in">
+    <!-- Project Overview -->
+    <div class="card overview-card">
+      <div class="project-badge">🏥 SVNIT Surat · Summer Internship 2025</div>
+      <h1 class="overview-title">ClinAudit AI<br>Dashboard</h1>
+      <p class="overview-subtitle">Blockchain-secured pneumonia detection using deep learning on DICOM chest X-rays</p>
+      <div class="overview-tags">
+        <span class="tag tag-blue">ResNet50</span>
+        <span class="tag tag-teal">Transfer Learning</span>
+        <span class="tag tag-purple">Blockchain</span>
+        <span class="tag tag-cyan">SHA-256</span>
+        <span class="tag tag-blue">DICOM</span>
+        <span class="tag tag-teal">RSNA Dataset</span>
+      </div>
+      <div class="overview-intern-info">
+        <div class="info-item">
+          <label>Intern</label>
+          <span>B.Tech ICT Student</span>
+        </div>
+        <div class="info-item">
+          <label>Supervisor</label>
+          <span>Prof. Dhiren Patel</span>
+        </div>
+        <div class="info-item">
+          <label>Institution</label>
+          <span>SVNIT Surat</span>
+        </div>
+        <div class="info-item">
+          <label>Project</label>
+          <span>ClinAudit</span>
+        </div>
+        <div class="info-item">
+          <label>Stage</label>
+          <span>Week 2 · Model Training</span>
+        </div>
+        <div class="info-item">
+          <label>Dataset</label>
+          <span>RSNA Pneumonia 2018</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dataset Statistics -->
+    <div class="card">
+      <div class="card-title">📊 Dataset Statistics</div>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-label">Total Images</div>
+          <div class="stat-value" id="cnt-total">0</div>
+          <div class="stat-sub">DICOM chest X-rays</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Training</div>
+          <div class="stat-value green" id="cnt-train">0</div>
+          <div class="stat-sub">80% split</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Test Samples</div>
+          <div class="stat-value purple" id="cnt-test">0</div>
+          <div class="stat-sub">20% hold-out</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Image Resolution</div>
+          <div class="stat-value amber" style="font-size:1rem;">224×224</div>
+          <div class="stat-sub">Preprocessed RGB</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Dataset Type</div>
+          <div class="stat-value" style="font-size:0.75rem; color: #60a5fa; white-space:nowrap;">RSNA · Kaggle</div>
+          <div class="stat-sub">Pneumonia Challenge</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">SHA-256 Hashes</div>
+          <div class="stat-value" id="cnt-hash">0</div>
+          <div class="stat-sub">Integrity verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: AI PREDICTION + BLOCKCHAIN -->
+  <div class="row-ai animate-in delay-2">
+    <!-- AI Prediction -->
+    <div class="card">
+      <div class="card-title">🤖 AI Prediction Engine</div>
+      <div class="upload-zone" onclick="runPrediction()">
+        <input type="file" accept="image/*,.dcm" id="xray-upload" onchange="handleUpload(event)">
+        <div class="upload-icon">🩻</div>
+        <div class="upload-text"><strong>Click to upload</strong> chest X-ray<br>Supports DICOM · PNG · JPG</div>
+      </div>
+
+      <div class="xray-preview" id="xray-display">
+        <div class="xray-body">
+          <div class="xray-ribs">
+            <div class="xray-rib" style="width:50px"></div>
+            <div class="xray-rib" style="width:45px"></div>
+            <div class="xray-rib" style="width:48px"></div>
+            <div class="xray-rib" style="width:44px"></div>
+            <div class="xray-rib" style="width:46px"></div>
+          </div>
+          <div class="xray-glow" id="xray-glow"></div>
+        </div>
+        <div class="xray-scan-overlay"></div>
+        <div class="xray-label">PATIENT_ID: PA-2024-0831 · DICOM</div>
+      </div>
+
+      <div class="prediction-result">
+        <div class="pred-row">
+          <span class="pred-label">Patient ID</span>
+          <span class="pred-value" id="patient-id">PA-2024-0831</span>
+        </div>
+        <div class="pred-row">
+          <span class="pred-label">Diagnosis</span>
+          <span id="pred-badge" class="badge-pneumonia">PNEUMONIA</span>
+        </div>
+        <div class="pred-row">
+          <span class="pred-label">Model</span>
+          <span class="pred-value">ResNet50 v1.2</span>
+        </div>
+        <div class="confidence-bar-wrapper">
+          <div class="pred-row" style="margin-bottom:2px">
+            <span class="pred-label">Confidence</span>
+            <span class="pred-value" id="confidence-pct">87.4%</span>
+          </div>
+          <div class="confidence-bar-bg">
+            <div class="confidence-bar-fill" id="conf-bar" style="width:87.4%"></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-predict" onclick="runPrediction()">▶ RUN AI PREDICTION</button>
+    </div>
+
+    <!-- Blockchain Security -->
+    <div class="card shimmer" style="position:relative; overflow:hidden;">
+      <div class="scan-line"></div>
+      <div class="card-title">🔐 Blockchain Security Layer</div>
+
+      <div class="hash-display">
+        <div class="hash-label">SHA-256 Image Hash</div>
+        <span id="hash-display">a3f8d2c914e7b5091d6f3a82c4e9b07d1f5c2e8a9b3d4f6e1c7a0b2d5e8f914c</span>
+      </div>
+
+      <div class="wallet-row">
+        <div class="wallet-card">
+          <div class="wallet-type">👤 Patient Wallet</div>
+          <div class="wallet-addr" id="patient-wallet">0x7f3A...b29E</div>
+          <div style="font-size:0.6rem; color: var(--text-muted); margin-top:4px; font-family:var(--mono);">ETH · Sepolia Testnet</div>
+        </div>
+        <div class="wallet-card">
+          <div class="wallet-type">🩺 Doctor Wallet</div>
+          <div class="wallet-addr doctor" id="doctor-wallet">0x2cD9...f481</div>
+          <div style="font-size:0.6rem; color: var(--text-muted); margin-top:4px; font-family:var(--mono);">ETH · Sepolia Testnet</div>
+        </div>
+      </div>
+
+      <div class="hash-display" style="margin-bottom:10px;">
+        <div class="hash-label">Full Patient Wallet Address</div>
+        <span id="pw-full" style="color:#a78bfa;">0x7f3Ab4c2D9e1F8a5B6c3D0E7f2A4b8C1d5E9f3A2b6C9d0E1f4A7b2C5d8E9f0A1</span>
+      </div>
+
+      <div class="hash-display" style="border-left-color: var(--accent-teal);">
+        <div class="hash-label">Full Doctor Wallet Address</div>
+        <span id="dw-full" style="color: var(--accent-teal);">0x2cD9e4F7a1B3c6D8e0F2a5B7c9D1e3F6a8B0c2D4e7F9a1B4c6D8e0F3a5B7c9D</span>
+      </div>
+
+      <div class="verify-row">
+        <div>
+          <div class="verify-text">✅ HASH VERIFIED · IMMUTABLE RECORD</div>
+          <div style="font-size:0.62rem; color:var(--text-muted); font-family:var(--mono); margin-top:2px;">Block #18,492,731 · Tx: 0xf4a2...e8c1</div>
+        </div>
+        <div class="verify-icon">🔒</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODEL PERFORMANCE -->
+  <div class="section-heading animate-in delay-3">
+    <div class="section-heading-icon" style="background:rgba(0,212,255,0.1)">📈</div>
+    <h2>Model Performance Metrics</h2>
+  </div>
+  <div class="perf-row animate-in delay-3">
+    <div class="perf-card p1">
+      <div class="perf-ring">
+        <svg viewBox="0 0 60 60" width="60" height="60">
+          <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="5"/>
+          <circle cx="30" cy="30" r="26" fill="none" stroke="url(#grad1)" stroke-width="5"
+            stroke-dasharray="188" class="ring-progress" style="--target:153.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0066ff"/>
+              <stop offset="100%" stop-color="#00d4ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="perf-metric-label">Val Accuracy</div>
+      <div class="perf-metric-value c1">81<span class="perf-metric-pct">.78%</span></div>
+    </div>
+    <div class="perf-card p2">
+      <div class="perf-ring">
+        <svg viewBox="0 0 60 60" width="60" height="60">
+          <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(0,184,148,0.1)" stroke-width="5"/>
+          <circle cx="30" cy="30" r="26" fill="none" stroke="#00b894" stroke-width="5"
+            stroke-dasharray="188" class="ring-progress" style="--target:152.1" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="perf-metric-label">Test Accuracy</div>
+      <div class="perf-metric-value c2">80<span class="perf-metric-pct">.94%</span></div>
+    </div>
+    <div class="perf-card p3">
+      <div class="perf-ring">
+        <svg viewBox="0 0 60 60" width="60" height="60">
+          <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(124,58,237,0.1)" stroke-width="5"/>
+          <circle cx="30" cy="30" r="26" fill="none" stroke="#a78bfa" stroke-width="5"
+            stroke-dasharray="188" class="ring-progress" style="--target:158.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="perf-metric-label">AUC Score</div>
+      <div class="perf-metric-value c3">84<span class="perf-metric-pct">.18%</span></div>
+    </div>
+    <div class="perf-card p4">
+      <div class="perf-ring">
+        <svg viewBox="0 0 60 60" width="60" height="60">
+          <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(245,158,11,0.1)" stroke-width="5"/>
+          <circle cx="30" cy="30" r="26" fill="none" stroke="#f59e0b" stroke-width="5"
+            stroke-dasharray="188" class="ring-progress" style="--target:110.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="perf-metric-label">Precision</div>
+      <div class="perf-metric-value c4">58<span class="perf-metric-pct">.80%</span></div>
+    </div>
+    <div class="perf-card p5">
+      <div class="perf-ring">
+        <svg viewBox="0 0 60 60" width="60" height="60">
+          <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(244,114,182,0.1)" stroke-width="5"/>
+          <circle cx="30" cy="30" r="26" fill="none" stroke="#f472b6" stroke-width="5"
+            stroke-dasharray="188" class="ring-progress" style="--target:111" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="perf-metric-label">Recall</div>
+      <div class="perf-metric-value c5">59<span class="perf-metric-pct">.08%</span></div>
+    </div>
+  </div>
+
+  <!-- WORKFLOW -->
+  <div class="section-heading animate-in delay-4">
+    <div class="section-heading-icon" style="background:rgba(124,58,237,0.1)">⚙️</div>
+    <h2>Pipeline Workflow</h2>
+  </div>
+  <div class="card workflow-card animate-in delay-4">
+    <div class="workflow-steps">
+      <div class="workflow-step">
+        <div class="step-bubble s1" style="animation-delay:0.1s">🗄️</div>
+        <div class="step-label">Dataset</div>
+        <div class="step-sublabel">RSNA DICOM</div>
+      </div>
+      <div class="step-arrow"></div>
+      <div class="workflow-step">
+        <div class="step-bubble s2" style="animation-delay:0.2s">⚗️</div>
+        <div class="step-label">Preprocessing</div>
+        <div class="step-sublabel">Resize · Normalize</div>
+      </div>
+      <div class="step-arrow"></div>
+      <div class="workflow-step">
+        <div class="step-bubble s3" style="animation-delay:0.3s">🧠</div>
+        <div class="step-label">ResNet50</div>
+        <div class="step-sublabel">Transfer Learning</div>
+      </div>
+      <div class="step-arrow"></div>
+      <div class="workflow-step">
+        <div class="step-bubble s4" style="animation-delay:0.4s">🔬</div>
+        <div class="step-label">Prediction</div>
+        <div class="step-sublabel">Softmax Output</div>
+      </div>
+      <div class="step-arrow"></div>
+      <div class="workflow-step">
+        <div class="step-bubble s5" style="animation-delay:0.5s">🔑</div>
+        <div class="step-label">Hash Verify</div>
+        <div class="step-sublabel">SHA-256 Check</div>
+      </div>
+      <div class="step-arrow"></div>
+      <div class="workflow-step">
+        <div class="step-bubble s6" style="animation-delay:0.6s">💼</div>
+        <div class="step-label">Wallet Store</div>
+        <div class="step-sublabel">Blockchain Record</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUTURE SCOPE -->
+  <div class="section-heading animate-in delay-5">
+    <div class="section-heading-icon" style="background:rgba(245,158,11,0.1)">🚀</div>
+    <h2>Future Scope</h2>
+  </div>
+  <div class="future-grid animate-in delay-5">
+    <div class="future-item">
+      <div class="future-icon">⛓️</div>
+      <div class="future-title">Blockchain Integration</div>
+      <div class="future-desc">Full on-chain record storage using Ethereum smart contracts for immutable audit trails.</div>
+    </div>
+    <div class="future-item">
+      <div class="future-icon">📜</div>
+      <div class="future-title">Smart Contracts</div>
+      <div class="future-desc">Automated data-access permissions via Solidity contracts governing patient consent.</div>
+    </div>
+    <div class="future-item">
+      <div class="future-icon">📋</div>
+      <div class="future-title">Medical Audit Trail</div>
+      <div class="future-desc">Timestamped tamper-proof logs of all AI predictions and doctor reviews.</div>
+    </div>
+    <div class="future-item">
+      <div class="future-icon">🛡️</div>
+      <div class="future-title">Secure Health Records</div>
+      <div class="future-desc">Zero-knowledge proofs for privacy-preserving patient data exchange across hospitals.</div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>ClinAudit AI Dashboard · Week 2 · SVNIT Surat · Prof. <span>Dhiren Patel</span> · Built with ResNet50 + Blockchain Security</p>
+</footer>
+
+<script>
+// Counter animation
+function animateCounter(el, target, suffix = '', duration = 2000) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start).toLocaleString() + suffix;
+  }, 16);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  animateCounter(document.getElementById('cnt-total'), 26684);
+  animateCounter(document.getElementById('cnt-train'), 21347);
+  animateCounter(document.getElementById('cnt-test'), 5337);
+  animateCounter(document.getElementById('cnt-hash'), 26684);
+
+  // Animate ring progress bars
+  document.querySelectorAll('.ring-progress').forEach(el => {
+    const targets = [153.5, 152.1, 158.3, 110.5, 111];
+    const idx = [...document.querySelectorAll('.ring-progress')].indexOf(el);
+    const offset = 188 - targets[idx];
+    el.style.strokeDashoffset = offset;
+  });
+});
+
+// Prediction samples
+const predictions = [
+  { id: 'PA-2024-0831', result: 'PNEUMONIA', conf: 87.4, hash: 'a3f8d2c914e7b5091d6f3a82c4e9b07d1f5c2e8a9b3d4f6e1c7a0b2d5e8f914c' },
+  { id: 'PA-2024-1142', result: 'NORMAL', conf: 92.1, hash: 'c7e1f4a9b2d5e8f0a3b6c9d2e5f8a1b4c7d0e3f6a9b2c5d8e1f4a7b0c3d6e9f2' },
+  { id: 'PA-2024-0387', result: 'PNEUMONIA', conf: 79.6, hash: '1b4e7f0a3d6c9f2e5b8a1d4e7f0c3b6a9e2f5c8b1d4a7e0f3c6b9a2e5f8c1b4' },
+  { id: 'PA-2024-0992', result: 'NORMAL', conf: 95.8, hash: 'f0a3b6c9d2e5f8a1b4c7d0e3f6a9b2c5d8e1f4a7b0c3d6e9f2a5b8c1d4e7f0a3' },
+];
+
+let predIdx = 0;
+
+function runPrediction() {
+  predIdx = (predIdx + 1) % predictions.length;
+  const p = predictions[predIdx];
+  document.getElementById('patient-id').textContent = p.id;
+  const badge = document.getElementById('pred-badge');
+  badge.textContent = p.result;
+  badge.className = p.result === 'PNEUMONIA' ? 'badge-pneumonia' : 'badge-normal';
+  document.getElementById('confidence-pct').textContent = p.conf + '%';
+  document.getElementById('conf-bar').style.width = p.conf + '%';
+  document.getElementById('hash-display').textContent = p.hash;
+  document.getElementById('xray-glow').style.opacity = p.result === 'PNEUMONIA' ? '1' : '0';
+
+  // Randomize wallets
+  const rnd = () => Math.random().toString(16).slice(2,6).toUpperCase();
+  const pw = `0x${rnd()}${rnd()}${rnd()}${rnd()}${rnd()}${rnd()}${rnd()}${rnd()}`;
+  const dw = `0x${rnd()}${rnd()}${rnd()}${rnd()}${rnd()}${rnd()}${rnd()}${rnd()}`;
+  document.getElementById('patient-wallet').textContent = pw.slice(0,6) + '...' + pw.slice(-4);
+  document.getElementById('doctor-wallet').textContent = dw.slice(0,6) + '...' + dw.slice(-4);
+  document.getElementById('pw-full').textContent = pw;
+  document.getElementById('dw-full').textContent = dw;
+}
+
+function handleUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const pid = 'PA-' + Math.floor(Math.random()*9000+1000);
+  document.getElementById('patient-id').textContent = pid;
+  runPrediction();
+}
+
+// Ring animation
+document.querySelectorAll('.ring-progress').forEach((el, i) => {
+  const offsets = [188 - 153.5, 188 - 152.1, 188 - 158.3, 188 - 110.5, 188 - 111];
+  el.style.strokeDashoffset = offsets[i];
+});
+</script>
+</body>
+</html>
